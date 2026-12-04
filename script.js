@@ -5,7 +5,10 @@
 // ============================================================
 var lang='es', carrito={};
 function T(k){return lang!=='es'&&TXT[lang]&&TXT[lang][k]||null}
-function tr(s){var m=MENU_TR[s];return m&&lang==='en'?m[0]:m&&lang==='zh'?m[1]:s}
+var PALABRAS=[['Copa 60 ml','Glass 60 ml','杯 60毫升'],['Botella','Bottle','整瓶'],['Taza','Cup','杯'],['Natural o mineral','Still or sparkling','原味或气泡'],['Whisky y crema batida','Whisky and whipped cream','威士忌和奶油']];
+function tr1(s){var m=MENU_TR[s],i=lang==='en'?0:1;if(m)return m[i];
+  PALABRAS.forEach(function(p){s=s.split(p[0]).join(p[i+1])});return s}
+function tr(s){if(lang==='es')return s;if(MENU_TR[s])return tr1(s);return s.split(' · ').map(tr1).join(' · ')}
 function $(id){return document.getElementById(id)}
 function money(n){return '$'+n}
 
