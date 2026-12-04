@@ -8,7 +8,7 @@
 var IDIOMAS={es:'Español',en:'English',zh:'中文'};
 
 var TXT={
-en:{n_bb:'The Black Ball',n_menu:'Menu',n_foro:'Cultural Forum',n_res:'Reviews',n_hor:'Hours & contact',
+en:{n_bb:'The Black Ball',n_ev:'Events',c_esp:'Black’s specials',c_esp_s:'Lemonades, spritz, hot horchata and mulled wine',k_seeesp:'See Black’s specials →',ev_title:'Events',ev_lead:'Moments lived at The Black Ball Club.',ev_empty:'Photos and videos of our events coming soon.',r_unit:'reviews',n_menu:'Menu',n_foro:'Cultural Forum',n_res:'Reviews',n_hor:'Hours & contact',
 t_tag:'Good vibes, better flavor. Food, drinks and friends.',b_menu:'See menu',b_hor:'Hours & contact',b_res:'Book on WhatsApp',
 m_title:'How to get here',m_text:'Find us in Puebla. Tap the map to open Google Maps.',m_btn:'Open in Google Maps',
 q_choose:'What are you craving? Pick a menu.',c_food:'Food',c_food_s:'Starters, burgers, wings, desserts and more',c_drink:'Drinks',c_drink_s:'Cocktails, beer and drinks',
@@ -20,7 +20,7 @@ r_title:'Reviews',r_lead:'What our guests say.',r_empty:'No reviews yet. Be the 
 o_title:'Your order',o_empty:'Nothing added yet. Go to the menu and tap +.',o_name:'Your name or table number',o_total:'Total',o_send:'Send order via WhatsApp',
 o_note:'Your order is sent to the restaurant on WhatsApp. Payment is made at the venue.',o_more:'Keep ordering',
 s_open:'Open now · closing at 3:00 am',s_closed:'Closed now · open Tuesday to Saturday from 11:00 pm'},
-zh:{n_bb:'黑球俱乐部',n_menu:'菜单',n_foro:'文化空间',n_res:'评价',n_hor:'营业时间与联系',
+zh:{n_bb:'黑球俱乐部',n_ev:'活动',c_esp:'Black 特色饮品',c_esp_s:'柠檬水、气泡酒、热米浆和热红酒',k_seeesp:'查看特色饮品 →',ev_title:'活动',ev_lead:'黑球俱乐部的精彩时刻。',ev_empty:'活动照片和视频即将上传。',r_unit:'条评价',n_menu:'菜单',n_foro:'文化空间',n_res:'评价',n_hor:'营业时间与联系',
 t_tag:'氛围好，味道更好。美食、饮品与朋友。',b_menu:'查看菜单',b_hor:'营业时间与联系',b_res:'WhatsApp 订位',
 m_title:'如何前往',m_text:'我们在普埃布拉。点击地图打开谷歌地图。',m_btn:'在谷歌地图中打开',
 q_choose:'想吃点什么？请选择菜单。',c_food:'美食',c_food_s:'开胃菜、汉堡、鸡翅、甜点等',c_drink:'饮品',c_drink_s:'鸡尾酒、啤酒和饮料',

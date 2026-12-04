@@ -19,17 +19,25 @@ var MENU_COMIDA=[
 ["Postres",[["Afogato","Café espresso y helado",50],["Rosca de chocolate","",40],["Flan","",50],["Crepa de cajeta o lechera","",95],["Canoli","",50]]]
 ];
 
-// CARTA DE COCTELERÍA (bebidas)
-// Mientras esté vacía ([]), la página muestra un aviso para preguntar por la carta.
-// Cuando tengas los datos, llénala con el mismo formato que la comida.
-var MENU_COCTELERIA=[
+// ESPECIALES DEL BLACK (aparecen en su propio botón del menú)
+var MENU_ESPECIALES=[
   ["Especiales del Black",[
     ["Limonada", "Rosa, maracuyá o frutos rojos", 50],
     ["Aperol Spritz", "El aperitivo perfecto", 145],
     ["Lemon Spritz", "Refrescante y sofisticado", 145],
     ["Horchata caliente", "Tradición que reconforta", 70],
     ["Vino tinto caliente", "Aroma y sabor en cada copa", 80]
-  ]],
+  ]]
+];
+
+// CARTA DE COCTELERÍA (bebidas)
+// Si la dejas vacía ([]), la página muestra un aviso para preguntar por la carta.
+// En tequilas, whisky, ron, etc., el precio de la lista es el de la COPA; el de la botella va en la descripción.
+// var MENU_COCTELERIA=[
+//   ["Cervezas",[["Corona","",45],["Michelada","Clásica o preparada",70]]],
+//   ["Cocteles",[["Margarita","Clásica o de sabor",110]]]
+// ];
+var MENU_COCTELERIA=[
   ["Cocteles de $145 (incluyen 50 ml de destilado)",[
     ["Verano Gin", "Trozos de fresa, moras, agua quina y mineral, y ginebra o vodka (500 ml)", 145],
     ["Margarita", "Natural, tamarindo, frutos rojos o maracuyá, con tequila (350 ml)", 145],
@@ -139,10 +147,10 @@ var MENU_COCTELERIA=[
 // OJO: la tabla de horarios que se ve en la página se edita aparte, en index.html.
 var HORARIO={
   dias:[2,3,4,5,6],
-  abre:11,
+  abre:23,
   cierra:3,
   textoAbierto:'Abierto ahora \u00b7 cerramos a las 3:00 am',
-  textoCerrado:'Cerrado ahora \u00b7 abrimos de martes a s\u00e1bado a las 11:00 am'
+  textoCerrado:'Cerrado ahora \u00b7 abrimos de martes a s\u00e1bado a las 11:00 pm'
 };
 
 // ============================================================
@@ -162,3 +170,41 @@ var PEDIDOS={activo:true};
 // RESEÑAS: agrega solo reseñas reales de clientes. Formato:
 // {nombre:'Ana', estrellas:5, texto:'Excelente ambiente y comida.'}
 var RESENAS=[];
+
+// ============================================================
+// IMÁGENES DEL MENÚ
+// "Nombre de la categoría o del platillo": "ruta de la imagen"
+// Sube las imágenes a la carpeta img/menu/ del repositorio.
+// Si una imagen no existe, simplemente no se muestra.
+// ============================================================
+var IMG={
+  "Limonada":"img/menu/limonada.jpg","Aperol Spritz":"img/menu/aperol-spritz.jpg","Lemon Spritz":"img/menu/lemon-spritz.jpg",
+  "Horchata caliente":"img/menu/horchata-caliente.jpg","Vino tinto caliente":"img/menu/vino-tinto-caliente.jpg",
+  "Cocteles de $145 (incluyen 50 ml de destilado)":"img/menu/cocteles-145.jpg",
+  "Cocteles de $110 (300 ml, incluyen 50 ml de destilado)":"img/menu/cocteles-110.jpg",
+  "Café":"img/menu/cafe.jpg","Refresco y cerveza":"img/menu/cerveza.jpg"
+  // Ejemplo para comida: "Hamburguesas":"img/menu/hamburguesas.jpg"
+};
+
+// ============================================================
+// EVENTOS (fotos y videos)
+// Sube los archivos a img/eventos/ y agrégalos aquí. Formatos:
+//   Foto:    {src:'img/eventos/foto1.jpg', titulo:'Noche de trova'}
+//   Video:   {src:'img/eventos/video1.mp4', titulo:'Viernes con la banda'}
+//   YouTube: {youtube:'ID_DEL_VIDEO', titulo:'Resumen del evento'}   (el ID es lo que va después de v= en el enlace)
+// Nota: GitHub solo deja subir archivos de hasta 25 MB desde el navegador; para videos largos usa YouTube.
+// ============================================================
+var EVENTOS=[
+  {src:'img/eventos/trova.jpg',titulo:'Martes de trova con Lalo Duarte'},
+  {src:'img/eventos/viernes-sabado.jpg',titulo:'Viernes y sábado: música en vivo'},
+  {src:'img/eventos/musica-en-vivo.jpg',titulo:'Música en vivo de martes a sábado'},
+  {src:'img/eventos/fin-de-ano.jpg',titulo:'Cena de fin de año: recibe el 2027'}
+];
+
+// ============================================================
+// RESEÑAS AUTOMÁTICAS (opcional)
+// Pega aquí el enlace CSV de una hoja de Google Sheets publicada.
+// Columnas de la hoja (con encabezado en la fila 1): nombre | estrellas | texto | fecha
+// Cada reseña que agregues a la hoja aparece sola en la página, sin tocar GitHub.
+// ============================================================
+var RESENAS_CSV='';

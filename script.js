@@ -12,16 +12,21 @@ function tr(s){if(lang==='es')return s;if(MENU_TR[s])return tr1(s);return s.spli
 function $(id){return document.getElementById(id)}
 function money(n){return '$'+n}
 
-// 1) Menú: dibuja una carta con traducción y botón "+" para pedir
+// 1) Menú: dibuja una carta con imágenes, traducción y botón "+" para pedir
+function img(src,cls,alt){var m=document.createElement('img');m.src=src;m.className=cls;m.alt=alt||'';m.loading='lazy';m.onerror=function(){m.remove()};return m}
 function dibujarCarta(datos,id){
   var host=$(id);if(!host)return false;host.innerHTML='';
   if(!datos.length)return false;
   var cols=[document.createElement('div'),document.createElement('div')];
   datos.forEach(function(cat,i){
     var d=document.createElement('div');d.className='cat';
-    var h=document.createElement('h3');h.textContent=tr(cat[0]);d.appendChild(h);
+    var hd=document.createElement('div');hd.className='chead';
+    var h=document.createElement('h3');h.textContent=tr(cat[0]);hd.appendChild(h);
+    if(IMG[cat[0]])hd.appendChild(img(IMG[cat[0]],'cimg'));
+    d.appendChild(hd);
     cat[1].forEach(function(it){
       var r=document.createElement('div');r.className='item';
+      if(IMG[it[0]])r.appendChild(img(IMG[it[0]],'thumb',tr(it[0])));
       var t=document.createElement('div');
       var b=document.createElement('b');b.textContent=tr(it[0]);t.appendChild(b);
       if(it[1]){var s=document.createElement('small');s.textContent=tr(it[1]);t.appendChild(s)}
@@ -61,15 +66,51 @@ $('cart-send').addEventListener('click',function(){
   window.open('https://wa.me/'+NEGOCIO.telefono+'?text='+encodeURIComponent(l.join('\n')),'_blank');
 });
 
-// 3) Reseñas
+// 3) Reseñas: las de datos.js + las de la hoja de Google (si hay enlace)
+var TODAS=RESENAS.slice();
+function parseCSV(t){var rows=[],r=[],c='',q=false;
+  for(var i=0;i<t.length;i++){var ch=t.charAt(i);
+    if(q){if(ch==='"'){if(t.charAt(i+1)==='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t.charAt(i+1)==='\n')i++;r.push(c);rows.push(r);r=[];c=''}
+    else c+=ch}
+  if(c||r.length){r.push(c);rows.push(r)}return rows}
+function cargarResenas(){
+  if(!RESENAS_CSV)return;
+  fetch(RESENAS_CSV).then(function(r){return r.text()}).then(function(t){
+    var rows=parseCSV(t);rows.shift();
+    rows.forEach(function(x){if(x[0]&&x[2])TODAS.push({nombre:x[0],estrellas:parseInt(x[1],10)||5,texto:x[2],fecha:x[3]||''})});
+    pintarResenas()}).catch(function(){})}
 function pintarResenas(){
-  var h=$('r-list');h.innerHTML='';
-  RESENAS.forEach(function(r){var c=document.createElement('div');c.className='card';
+  var h=$('r-list');h.innerHTML='';var suma=0;
+  TODAS.forEach(function(r){var e=Math.max(1,Math.min(5,r.estrellas||5));suma+=e;
+    var c=document.createElement('div');c.className='card';
     var n=document.createElement('h3');n.textContent=r.nombre;
-    var s=document.createElement('p');s.className='stars';s.textContent='★★★★★'.slice(0,r.estrellas||5);
+    var s=document.createElement('p');s.className='stars';s.textContent='★★★★★'.slice(0,e)+(r.fecha?'  · '+r.fecha:'');
     var t=document.createElement('p');t.textContent=r.texto;
     c.appendChild(n);c.appendChild(s);c.appendChild(t);h.appendChild(c)});
-  $('r-empty').hidden=RESENAS.length>0;
+  $('r-empty').hidden=TODAS.length>0;
+  $('r-resumen').textContent=TODAS.length?(suma/TODAS.length).toFixed(1)+' ★  ·  '+TODAS.length+' '+(T('r_unit')||'reseñas'):'';
+}
+
+// 3b) Eventos: fotos y videos, con vista ampliada
+function ampliar(src){
+  var lb=$('lb');
+  if(!lb){lb=document.createElement('div');lb.id='lb';lb.setAttribute('role','dialog');
+    lb.addEventListener('click',function(){lb.hidden=true});document.body.appendChild(lb);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.hidden=true})}
+  lb.innerHTML='';var m=document.createElement('img');m.src=src;lb.appendChild(m);lb.hidden=false}
+function pintarEventos(){
+  var h=$('ev-list');h.innerHTML='';
+  EVENTOS.forEach(function(e){
+    var f=document.createElement('figure');f.className='gi';var m;
+    if(e.youtube){m=document.createElement('iframe');m.src='https://www.youtube-nocookie.com/embed/'+e.youtube;m.allowFullscreen=true;m.loading='lazy';m.title=e.titulo||'Video'}
+    else if(/\.(mp4|webm|mov)$/i.test(e.src||'')){m=document.createElement('video');m.src=e.src;m.controls=true;m.preload='metadata';m.setAttribute('playsinline','')}
+    else{m=img(e.src,'',e.titulo);m.addEventListener('click',function(){ampliar(e.src)})}
+    f.appendChild(m);
+    if(e.titulo){var c=document.createElement('figcaption');c.textContent=e.titulo;f.appendChild(c)}
+    h.appendChild(f)});
+  $('ev-empty').hidden=EVENTOS.length>0;
 }
 
 // 4) Aviso "Abierto ahora / Cerrado ahora" con la hora de Puebla
@@ -92,9 +133,9 @@ function aplicarIdioma(){
     if(e.dataset.es===undefined)e.dataset.es=e.textContent;
     e.textContent=T(e.dataset.i)||e.dataset.es});
   var ph=$('cname');if(ph.dataset.es===undefined)ph.dataset.es=ph.placeholder;ph.placeholder=T('o_name')||ph.dataset.es;
-  dibujarCarta(MENU_COMIDA,'comida');
+  dibujarCarta(MENU_COMIDA,'comida');dibujarCarta(MENU_ESPECIALES,'especiales');
   if(dibujarCarta(MENU_COCTELERIA,'cocteleria'))$('coct-aviso').hidden=true;
-  pintarCarrito();estado();
+  pintarCarrito();estado();pintarResenas();
 }
 var sel=$('lang');
 Object.keys(IDIOMAS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=IDIOMAS[k];sel.appendChild(o)});
@@ -108,18 +149,18 @@ document.querySelectorAll('.js-maps').forEach(function(a){a.href=NEGOCIO.mapsUrl
 if(NEGOCIO.resenasUrl){$('r-google').href=NEGOCIO.resenasUrl;$('r-google').hidden=false}
 $('r-wa').href='https://wa.me/'+NEGOCIO.telefono+'?text='+encodeURIComponent('Hola, quiero compartir mi opinión sobre The Black Ball Club: ');
 $('cartlink').hidden=!PEDIDOS.activo;
-pintarResenas();aplicarIdioma();
+cargarResenas();pintarEventos();aplicarIdioma();
 
 // 7) Navegación por vistas (cada sección tiene su lugar, sin desplazarse)
 (function(){
-  var main=['black-ball','menu','foro','resenas','horarios','pedido'],sub=['menu','menu-comida','menu-cocteleria'];
+  var main=['black-ball','menu','eventos','foro','resenas','horarios','pedido'],sub=['menu','menu-comida','menu-especiales','menu-cocteleria'];
   function show(id,on){$(id).hidden=!on}
   function route(){
     var h=(location.hash||'#black-ball').slice(1),v=h.indexOf('menu')===0?'menu':h;
     if(main.indexOf(v)<0){h='black-ball';v=h}
     if(v==='menu'&&sub.indexOf(h)<0)h='menu';
     main.forEach(function(x){show('v-'+x,x===v)});
-    if(v==='menu'){show('m-choose',h==='menu');show('m-comida',h==='menu-comida');show('m-cocteleria',h==='menu-cocteleria')}
+    if(v==='menu'){show('m-choose',h==='menu');show('m-comida',h==='menu-comida');show('m-especiales',h==='menu-especiales');show('m-cocteleria',h==='menu-cocteleria')}
     document.querySelectorAll('.topnav a').forEach(function(a){
       if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     window.scrollTo(0,0);
